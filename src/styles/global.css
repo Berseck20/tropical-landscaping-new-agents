@@ -1,0 +1,589 @@
+@import "tailwindcss";
+
+/* ─── Tropical Landscaping Design System ──────────────────────────── */
+/* Visual Profile: Warmth */
+/* Source: architecture-tropical-landscaping.md — Design Tokens */
+/* Tailwind v4 uses CSS-based @theme configuration */
+
+@theme {
+  /* ─── Colors ────────────────────────────────────────────────────── */
+  /* Source: architecture section — Colors, verified WCAG 2.1 AA */
+
+  --color-primary: #2D5016;
+  --color-primary-light: #3B7A1E;
+  --color-primary-dark: #1A3A0E;
+  --color-secondary: #C4A265;
+  --color-secondary-light: #D4B87A;
+  --color-secondary-dark: #A88A4E;
+  --color-accent: #4A7C2E;
+  --color-accent-light: #5E9638;
+  --color-accent-dark: #3A6222;
+  --color-background: #FAF6F0;
+  --color-surface: #FFFFFF;
+  --color-surface-dark: #1A2E0A;
+  --color-text-primary: #1A2E0A;
+  --color-text-secondary: #5A6B52;
+  --color-text-on-primary: #FFFFFF;
+  --color-text-on-dark: #FAF6F0;
+  --color-text-on-accent: #FFFFFF;
+  --color-border: #D4CFC5;
+  --color-border-dark: #3A5228;
+  --color-success: #3B7A1E;
+  --color-error: #B91C1C;
+  --color-warning: #D4A017;
+
+  /* ─── Font Families ────────────────────────────────────────────── */
+  /* Source: architecture section — Typography */
+
+  --font-heading: "Playfair Display", "Georgia", "Times New Roman", serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", "Helvetica Neue", Arial, sans-serif;
+
+  /* ─── Font Sizes ────────────────────────────────────────────────── */
+  /* Source: architecture section — Typography scale */
+
+  --text-h1: 3.5rem;
+  --text-h1--line-height: 1.15;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: 2.25rem;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.01em;
+
+  --text-h3: 1.5rem;
+  --text-h3--line-height: 1.3;
+
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.7;
+
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.6;
+
+  --text-label: 0.875rem;
+  --text-label--letter-spacing: 0.05em;
+
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.5;
+
+  /* ─── Border Radius ────────────────────────────────────────────── */
+  /* Warmth profile: 12-16px for containers, 8px for small elements */
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* ─── Shadows ───────────────────────────────────────────────────── */
+  /* Warmth profile: medium, warm-tinted shadows (green-tinted rgba) */
+
+  --shadow-sm: 0 1px 3px rgba(45, 80, 22, 0.06), 0 1px 2px rgba(45, 80, 22, 0.04);
+  --shadow-md: 0 4px 12px rgba(45, 80, 22, 0.08), 0 2px 4px rgba(45, 80, 22, 0.04);
+  --shadow-lg: 0 8px 24px rgba(45, 80, 22, 0.1), 0 4px 8px rgba(45, 80, 22, 0.06);
+  --shadow-xl: 0 12px 36px rgba(45, 80, 22, 0.12), 0 6px 12px rgba(45, 80, 22, 0.08);
+  --shadow-warm: 0 4px 16px rgba(196, 162, 101, 0.12), 0 2px 4px rgba(45, 80, 22, 0.04);
+  --shadow-card-hover: 0 8px 32px rgba(45, 80, 22, 0.12), 0 2px 8px rgba(45, 80, 22, 0.06);
+
+  /* ─── Spacing ───────────────────────────────────────────────────── */
+  /* Custom spacing tokens beyond Tailwind defaults */
+
+  --spacing-section: 6rem;
+  --spacing-section-mobile: 3.5rem;
+  --spacing-container: 1280px;
+}
+
+/* ─── Base Styles ─────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text-primary);
+  background-color: var(--color-background);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography Classes ──────────────────────────────────────────── */
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.text-h1 {
+  font-size: var(--text-h1);
+  line-height: var(--text-h1--line-height);
+  letter-spacing: var(--text-h1--letter-spacing);
+}
+
+.text-h2 {
+  font-size: var(--text-h2);
+  line-height: var(--text-h2--line-height);
+  letter-spacing: var(--text-h2--letter-spacing);
+}
+
+.text-h3 {
+  font-size: var(--text-h3);
+  line-height: var(--text-h3--line-height);
+}
+
+.text-body {
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+.text-body-sm {
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+}
+
+.text-label {
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
+}
+
+
+.text-caption {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+}
+
+/* ─── Mobile Typography Overrides ──────────────────────────────────── */
+
+@media (max-width: 639px) {
+  .text-h1 {
+    font-size: 2.5rem;
+  }
+  .text-h2 {
+    font-size: 1.75rem;
+  }
+  .text-h3 {
+    font-size: 1.25rem;
+  }
+  .text-body {
+    font-size: 1rem;
+  }
+}
+
+/* ─── Section Spacing (with rhythm variation) ──────────────────────── */
+/* Adjacent sections should NOT have identical padding — creates monotony */
+
+.section-padding {
+  padding-top: var(--spacing-section);
+  padding-bottom: var(--spacing-section);
+}
+
+.section-padding-compact {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.section-padding-generous {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+@media (max-width: 639px) {
+  .section-padding {
+    padding-top: var(--spacing-section-mobile);
+    padding-bottom: var(--spacing-section-mobile);
+  }
+  .section-padding-compact {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  .section-padding-generous {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+/* ─── Container ───────────────────────────────────────────────────── */
+
+.container-narrow {
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container-narrow {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* ─── Scroll Reveal Animation ──────────────────────────────────────── */
+/* Warmth profile: gentle fade-up, 300-500ms, ease-out */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 500ms cubic-bezier(0, 0, 0.2, 1),
+              transform 500ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered reveal for grid children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 400ms cubic-bezier(0, 0, 0.2, 1),
+              transform 400ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.reveal-stagger.visible > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.visible > *:nth-child(2) { transition-delay: 80ms; }
+.reveal-stagger.visible > *:nth-child(3) { transition-delay: 160ms; }
+.reveal-stagger.visible > *:nth-child(4) { transition-delay: 240ms; }
+.reveal-stagger.visible > *:nth-child(5) { transition-delay: 320ms; }
+.reveal-stagger.visible > *:nth-child(6) { transition-delay: 400ms; }
+.reveal-stagger.visible > *:nth-child(7) { transition-delay: 480ms; }
+.reveal-stagger.visible > *:nth-child(8) { transition-delay: 560ms; }
+.reveal-stagger.visible > *:nth-child(9) { transition-delay: 640ms; }
+.reveal-stagger.visible > *:nth-child(10) { transition-delay: 720ms; }
+.reveal-stagger.visible > *:nth-child(11) { transition-delay: 800ms; }
+.reveal-stagger.visible > *:nth-child(12) { transition-delay: 880ms; }
+
+.reveal-stagger.visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  [role="dialog"] * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Focus Visible ───────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-light);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ─── Skip to Content ──────────────────────────────────────────────── */
+
+.skip-to-content {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 100;
+  padding: 0.75rem 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-text-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 0 0 var(--radius-md) 0;
+}
+
+.skip-to-content:focus {
+  top: 0;
+}
+
+/* ─── Premium Button Styles ─────────────────────────────────────────── */
+/* Warmth profile: rounded-md (12px), warm-tinted hover shadows */
+
+.btn-primary {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--color-text-on-primary);
+  background-color: var(--color-primary-light);
+  border-radius: var(--radius-md);
+  transition: all 200ms ease-out;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(59, 122, 30, 0.35);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(59, 122, 30, 0.25);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--color-text-on-primary);
+  outline-offset: 2px;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--color-primary-light);
+  background-color: transparent;
+  border: 1.5px solid var(--color-primary-light);
+  border-radius: var(--radius-md);
+  transition: all 200ms ease-out;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-text-on-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 122, 30, 0.2);
+}
+
+.btn-outline:active {
+  transform: translateY(0);
+}
+
+/* Light variant for dark backgrounds */
+.btn-outline-light {
+  display: inline-block;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--color-text-on-dark);
+  background-color: transparent;
+  border: 2px solid rgba(250, 246, 240, 0.4);
+  border-radius: var(--radius-md);
+  transition: all 250ms ease-out;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-outline-light:hover {
+  border-color: var(--color-text-on-dark);
+  background-color: rgba(250, 246, 240, 0.08);
+  transform: translateY(-1px);
+}
+
+.btn-outline-light:active {
+  transform: translateY(0);
+}
+
+/* ─── Card Hover Lift ──────────────────────────────────────────────── */
+/* Warmth profile: subtle 1.02 scale + translateY(-2px) + warm shadow */
+
+.card-lift {
+  transition: transform 250ms ease-out, box-shadow 250ms ease-out;
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ─── Link Underline Animation ──────────────────────────────────────── */
+
+.link-underline {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 300ms ease-out;
+}
+
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* ─── Section Divider — Warm organic fade ───────────────────────────── */
+/* Soft gradient transition between sections (Warmth profile) */
+
+.section-divider-warm {
+  position: relative;
+}
+
+.section-divider-warm::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-border) 20%,
+    var(--color-secondary) 50%,
+    var(--color-border) 80%,
+    transparent 100%
+  );
+  opacity: 0.5;
+}
+
+/* ─── Trust Bar Accent Line ─────────────────────────────────────────── */
+
+.trust-bar-accent {
+  position: relative;
+}
+
+.trust-bar-accent::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--color-secondary) 50%,
+    transparent 100%
+  );
+  opacity: 0.3;
+}
+
+/* ─── Hero Decorative Elements ──────────────────────────────────────── */
+
+.hero-gradient-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(26, 46, 10, 0.3) 0%,
+    rgba(45, 80, 22, 0.65) 40%,
+    rgba(26, 46, 10, 0.75) 100%
+  );
+}
+
+/* Subtle bottom curve on hero for organic Warmth feel */
+.hero-bottom-fade {
+  position: relative;
+}
+
+.hero-bottom-fade::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-surface) 100%
+  );
+  pointer-events: none;
+}
+
+/* ─── CTA Section Background Texture ────────────────────────────────── */
+
+.cta-texture {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-texture::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 30% 50%,
+    rgba(74, 124, 46, 0.15) 0%,
+    transparent 60%
+  ),
+  radial-gradient(
+    ellipse at 70% 30%,
+    rgba(196, 162, 101, 0.08) 0%,
+    transparent 50%
+  );
+  pointer-events: none;
+}
+
+/* ─── Gallery Dark Section Inner Glow ────────────────────────────────── */
+
+.dark-section-glow {
+  box-shadow: inset 0 1px 0 rgba(250, 246, 240, 0.05);
+}
+
+/* ─── Icon Container — Warmth Profile ──────────────────────────────── */
+/* Rounded, soft containers with warm tint */
+
+.icon-container-warm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-lg);
+  transition: background-color 250ms ease-out, color 250ms ease-out;
+}
+
+/* ─── Testimonial Quote Mark ─────────────────────────────────────────── */
+
+.quote-mark {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  line-height: 1;
+  color: var(--color-secondary);
+  opacity: 0.3;
+  position: absolute;
+  top: -0.25rem;
+  left: 0.5rem;
+  user-select: none;
+}
+
+/* ─── Founder Image Accent Border ────────────────────────────────────── */
+
+.founder-image-frame {
+  position: relative;
+  z-index: 0;
+}
+
+.founder-image-frame::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius-lg);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.founder-image-frame img {
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Prose Optimization ─────────────────────────────────────────────── */
+
+.prose-optimal {
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+/* ─── Google Fonts Preload ─────────────────────────────────────────── */
+
+/* Fonts are loaded via <link> in Layout.astro head */
+/* font-display: swap is set in the Google Fonts URL */

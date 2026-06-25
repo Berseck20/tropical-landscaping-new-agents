@@ -1,0 +1,126 @@
+---
+import '../styles/global.css';
+import { businessInfo, seoData } from '../data/site';
+import { faqItems } from '../data/faq';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = seoData.title,
+  description = seoData.description,
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, businessInfo.website);
+
+// Schema.org JSON-LD — LocalBusiness
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "Landscaping",
+  "name": businessInfo.name,
+  "alternateName": businessInfo.legalName,
+  "description": businessInfo.description,
+  "url": businessInfo.website,
+  "telephone": businessInfo.phone,
+  "email": businessInfo.email,
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": `${businessInfo.address.street}, ${businessInfo.address.suite}`,
+    "addressLocality": businessInfo.address.city,
+    "addressRegion": businessInfo.address.state,
+    "postalCode": businessInfo.address.zip,
+    "addressCountry": "US"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 26.9342,
+    "longitude": -80.1278
+  },
+  "foundingDate": "2003",
+  "priceRange": "$$",
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Northern Palm Beach County"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Martin County"
+    }
+  ],
+  "image": `${businessInfo.website}images/hero.jpg`,
+  "sameAs": [
+    businessInfo.socialLinks.facebook,
+    businessInfo.socialLinks.instagram,
+    businessInfo.socialLinks.pinterest,
+  ].filter(Boolean)
+};
+
+// Schema.org JSON-LD — FAQPage (dynamically generated from faqItems)
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": faqItems.map((item) => ({
+    "@type": "Question",
+    "name": item.question,
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": item.answer,
+    },
+  })),
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={seoData.ogTitle} />
+    <meta property="og:description" content={seoData.ogDescription} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={businessInfo.website + 'images/hero.jpg'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content={canonicalURL} />
+    <meta property="twitter:title" content={title} />
+    <meta property="twitter:description" content={description} />
+    <meta property="twitter:image" content={businessInfo.website + 'images/hero.jpg'} />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Playfair Display + Source Sans 3 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-to-content">Skip to content</a>
+    <slot />
+  </body>
+</html>

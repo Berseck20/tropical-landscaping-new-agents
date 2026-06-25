@@ -1,0 +1,817 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.tsx';
+import ScrollReveal from '../components/ScrollReveal.tsx';
+import FAQAccordion from '../components/FAQAccordion.tsx';
+
+import { businessInfo, heroData, navLinks, serviceArea } from '../data/site';
+import { services, products } from '../data/services';
+import { testimonials } from '../data/testimonials';
+import { founder } from '../data/founder';
+import { trustStats, trustSignals } from '../data/trust';
+import { faqItems } from '../data/faq';
+import { galleryImages } from '../data/gallery';
+---
+
+<Layout>
+  <!-- Navigation (React — client:load for immediate interactivity) -->
+  <Navigation
+    client:load
+    businessName={businessInfo.legalName}
+    phone={businessInfo.phone}
+    ctaText={heroData.ctaText}
+    navLinks={navLinks}
+  />
+
+  <!-- Scroll Reveal Observer (React — client:load) -->
+  <ScrollReveal client:load />
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 1: HERO                                                -->
+    <!-- Background: bg-primary (dark green) + image overlay            -->
+    <!-- Variant: hero-centered with layered depth                     -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="hero"
+      class="relative flex min-h-[85vh] items-center justify-center overflow-hidden md:min-h-screen hero-bottom-fade"
+      aria-label="Hero"
+    >
+      <!-- Background Image with Layered Overlay -->
+      <div class="absolute inset-0 bg-primary">
+        <img
+          src="/images/hero.jpg"
+          alt=""
+          role="presentation"
+          class="absolute inset-0 h-full w-full object-cover opacity-40"
+          loading="eager"
+          fetchpriority="high"
+          width="1920"
+          height="1080"
+        />
+        <!-- Layered gradient overlay for depth (not flat opacity) -->
+        <div class="absolute inset-0 hero-gradient-overlay"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="container-narrow relative z-10 py-24 text-center md:py-32">
+        <!-- Eyebrow label — Warmth profile: no uppercase, semibold, warm accent -->
+        <p class="mb-4 text-label font-semibold text-secondary tracking-wide">
+          Family-Owned Since 2003
+        </p>
+        <h1 class="font-heading text-h1 font-bold text-text-on-primary mb-6">
+          {heroData.headline}
+        </h1>
+        <p class="text-body-sm md:text-body mx-auto mb-10 max-w-xl text-text-on-primary/85 leading-relaxed">
+          {heroData.supportingText}
+        </p>
+        <a
+          href="#contact"
+          class="btn-primary"
+        >
+          {heroData.ctaText}
+        </a>
+        <p class="mt-8 text-sm text-text-on-primary/60">
+          {heroData.locationLine}
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 2: TRUST BAR                                           -->
+    <!-- Background: bg-surface (white) with accent divider            -->
+    <!-- Compact padding — tight, connected to hero                    -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="trust-bar"
+      class="section-padding-compact bg-surface trust-bar-accent"
+      aria-label="Trust signals"
+    >
+      <div class="mx-auto grid max-w-5xl grid-cols-2 gap-8 px-6 md:grid-cols-4 md:gap-6 lg:px-8">
+        {trustStats.map((stat) => (
+          <div class="flex flex-col items-center text-center reveal" key={stat.label}>
+            <div class="icon-container-warm mb-3 h-14 w-14 bg-primary/8 text-primary">
+              {stat.icon === 'calendar' && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+              )}
+              {stat.icon === 'shield-check' && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>
+                </svg>
+              )}
+              {stat.icon === 'lock' && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+              )}
+              {stat.icon === 'wrench' && (
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              )}
+            </div>
+            <span class="font-heading text-2xl font-bold text-text-primary md:text-3xl">
+              {stat.value}
+            </span>
+            <span class="mt-1 text-body-sm text-text-secondary">
+              {stat.label}
+            </span>
+          </div>
+        ))}
+      </div>
+      <div class="mt-6 text-center reveal">
+        <a
+          href="#testimonials"
+          class="link-underline text-sm font-semibold text-primary-light transition-colors duration-200 hover:text-primary"
+        >
+          See Our Reviews
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 3: SERVICES                                            -->
+    <!-- Background: bg-background (warm cream)                         -->
+    <!-- Generous padding — important section                          -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="services"
+      class="section-padding-generous bg-background section-divider-warm"
+      aria-label="Our services"
+    >
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="mb-14 text-center reveal md:mb-16">
+          <!-- Warmth label: no uppercase, semibold, warm color -->
+          <p class="mb-3 text-label font-semibold text-primary-light tracking-wide">
+            What We Do
+          </p>
+          <h2 class="font-heading text-h2 font-bold text-text-primary mb-4">
+            Full-Service Landscaping — From Design to Maintenance
+          </h2>
+          <p class="text-body-sm md:text-body mx-auto max-w-2xl text-text-secondary leading-relaxed">
+            It's rare to find a company that installs pavers AND manages surrounding irrigation and sod. We handle every aspect of your outdoor space.
+          </p>
+        </div>
+
+        <!-- Services Grid — with staggered reveal -->
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
+          {services.map((service, index) => (
+            <article
+              class={`group card-lift flex flex-col rounded-xl border border-border bg-surface p-6 md:p-8 ${
+                index === 0 ? 'sm:col-span-2 lg:col-span-1' : ''
+              }`}
+              key={service.id}
+            >
+              <!-- Service Icon — Warmth: rounded-lg container, warm tint -->
+              <div class="icon-container-warm mb-5 h-12 w-12 bg-primary/8 text-primary group-hover:bg-accent/10 group-hover:text-accent">
+                {service.icon === 'grass' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 2L12 22"/><path d="M7 12c-1-3-4-6-4-6s3 1 6 4"/><path d="M17 12c1-3 4-6 4-6s-3 1-6 4"/><path d="M2 22h20"/>
+                  </svg>
+                )}
+                {service.icon === 'droplets' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                )}
+                {service.icon === 'palette' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.052 0 5.555-2.503 5.555-5.555C21.965 6.012 17.462 2 12 2z"/>
+                  </svg>
+                )}
+                {service.icon === 'sun' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                  </svg>
+                )}
+                {service.icon === 'leaf' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.9C15.5 4.9 17 3.5 19 2c1 2 2 4.5 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                  </svg>
+                )}
+                {service.icon === 'tree-pine' && (
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="m17 14 3-3.3a1 1 0 0 0-.73-1.7H16V4a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v5.3H4.73a1 1 0 0 0-.73 1.7L7 14"/><path d="M12 22v-8"/><path d="m8 18 4 4 4-4"/>
+                  </svg>
+                )}
+              </div>
+
+              <!-- Service Content -->
+              <h3 class="font-heading text-h3 font-semibold text-text-primary mb-2">
+                {service.name}
+              </h3>
+              <p class="text-body-sm text-text-secondary mb-5 flex-grow leading-relaxed">
+                {service.description}
+              </p>
+
+              <!-- Micro CTA — Warmth: rounded-md, subtle hover -->
+              <a
+                href="#contact"
+                class="btn-outline self-start"
+                aria-label={service.ctaText}
+              >
+                {service.ctaText}
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <!-- Products Row — horizontal layout, secondary accent -->
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 reveal">
+          {products.map((product) => (
+            <article
+              class="group card-lift flex flex-col rounded-xl border border-secondary/25 bg-surface p-6 md:flex-row md:items-center md:gap-6 md:p-8"
+              key={product.id}
+            >
+              <div class="icon-container-warm mb-4 h-12 w-12 shrink-0 bg-secondary/10 text-secondary-dark md:mb-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                </svg>
+              </div>
+              <div class="flex-grow">
+                <h3 class="font-heading text-h3 font-semibold text-text-primary mb-1">
+                  {product.name}
+                </h3>
+                <p class="text-body-sm text-text-secondary mb-3 leading-relaxed">
+                  {product.description}
+                </p>
+                <a
+                  href="#contact"
+                  class="link-underline text-sm font-semibold text-primary-light transition-colors duration-200 hover:text-primary"
+                  aria-label={product.ctaText}
+                >
+                  {product.ctaText}
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 4: PORTFOLIO / GALLERY                                  -->
+    <!-- Background: bg-surface-dark (dark green)                        -->
+    <!-- Standard section padding                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="portfolio"
+      class="section-padding bg-surface-dark dark-section-glow"
+      aria-label="Portfolio"
+    >
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <!-- Section Header (dark variant) -->
+        <div class="mb-12 text-center reveal md:mb-16">
+          <p class="mb-3 text-label font-semibold text-secondary tracking-wide">
+            Our Work
+          </p>
+          <h2 class="font-heading text-h2 font-bold text-text-on-dark mb-4">
+            See the Yards We've Transformed
+          </h2>
+          <p class="text-body-sm md:text-body mx-auto max-w-2xl text-text-on-dark/65 leading-relaxed">
+            From overgrown yards to tropical oases — real projects in Jupiter, Palm Beach Gardens, and beyond.
+          </p>
+        </div>
+
+        <!-- Gallery Grid — varied heights for visual interest -->
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal-stagger">
+          {galleryImages.map((image, index) => (
+            <div
+              class={`group card-lift relative overflow-hidden rounded-xl ${
+                index === 0 || index === 5 ? 'sm:row-span-2' : ''
+              }`}
+              key={index}
+            >
+              <div
+                class="aspect-[4/3] bg-primary/30 sm:aspect-auto sm:h-full sm:min-h-[200px]"
+                style={index === 0 || index === 5 ? 'min-height: 320px' : ''}
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  loading="lazy"
+                  onerror="this.style.display='none'"
+                  width="400"
+                  height="300"
+                />
+              </div>
+              <!-- Hover Overlay (desktop only) — warm gradient -->
+              <div class="absolute inset-0 flex items-end bg-gradient-to-t from-primary-dark/80 via-primary-dark/30 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+                <span class="text-sm font-semibold text-text-on-primary">
+                  {image.category}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Secondary CTA — light variant for dark bg -->
+        <div class="mt-10 text-center reveal">
+          <a
+            href="#contact"
+            class="btn-outline-light"
+          >
+            Discuss Your Project
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 5: ABOUT / FOUNDER                                     -->
+    <!-- Background: bg-background (warm cream)                         -->
+    <!-- Generous padding — personal, important section                -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="about"
+      class="section-padding-generous bg-background"
+      aria-label="About us"
+    >
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <div class="grid gap-10 md:grid-cols-2 md:items-center md:gap-16 reveal">
+          <!-- Founder Image — with decorative accent frame -->
+          <div class="flex justify-center md:justify-start">
+            <div class="founder-image-frame relative h-80 w-full max-w-md overflow-hidden rounded-xl shadow-lg md:h-[400px]">
+              <img
+                src="/images/angel-deleon.jpg"
+                alt={founder.photoAlt}
+                class="h-full w-full object-cover"
+                loading="lazy"
+                onerror="this.style.display='none'"
+                width="400"
+                height="500"
+              />
+              <!-- Warm gradient overlay at bottom -->
+              <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-primary-dark/60 to-transparent p-6">
+                <p class="font-heading text-lg font-bold text-text-on-primary">
+                  {founder.name}
+                </p>
+                <p class="text-sm text-text-on-primary/80">
+                  {founder.title}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Founder Content -->
+          <div>
+            <p class="mb-3 text-label font-semibold text-primary-light tracking-wide">
+              Meet the Owner
+            </p>
+            <h2 class="font-heading text-h2 font-bold text-text-primary mb-4">
+              22+ Years of Trusted Landscaping Expertise
+            </h2>
+            <p class="text-body text-text-secondary mb-4 leading-relaxed prose-optimal">
+              {founder.bio}
+            </p>
+            <p class="text-body font-semibold text-primary mb-6 italic">
+              "{founder.familyStatement}"
+            </p>
+
+            <!-- Credentials List — with warm accent icons -->
+            <ul class="mb-6 flex flex-col gap-3" role="list">
+              {trustSignals.map((signal, index) => (
+                <li class="flex items-start gap-3" key={index}>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="mt-0.5 shrink-0 text-primary-light" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                  </svg>
+                  <span class="text-body-sm text-text-primary">{signal.text}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a
+              href="#contact"
+              class="link-underline text-sm font-semibold text-primary-light transition-colors duration-200 hover:text-primary"
+            >
+              Meet Angel
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 6: TESTIMONIALS                                         -->
+    <!-- Background: bg-surface (white)                                  -->
+    <!-- Standard section padding                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="testimonials"
+      class="section-padding bg-surface section-divider-warm"
+      aria-label="Customer testimonials"
+    >
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="mb-12 text-center reveal md:mb-16">
+          <p class="mb-3 text-label font-semibold text-primary-light tracking-wide">
+            Testimonials
+          </p>
+          <h2 class="font-heading text-h2 font-bold text-text-primary mb-4">
+            What Our Customers Say
+          </h2>
+          <p class="text-body-sm md:text-body mx-auto max-w-xl text-text-secondary leading-relaxed">
+            Real reviews from homeowners and property managers across Northern Palm Beach County.
+          </p>
+        </div>
+
+        <!-- Testimonials Grid — editorial layout with featured first -->
+        <div class="grid gap-6 sm:grid-cols-2 reveal-stagger">
+          {testimonials.map((testimonial, index) => (
+            <blockquote
+              class={`card-lift relative flex flex-col rounded-xl border bg-background p-6 md:p-8 ${
+                index === 0
+                  ? 'border-secondary/30 shadow-warm sm:col-span-2 sm:flex-row sm:items-start sm:gap-6'
+                  : 'border-border'
+              }`}
+              key={index}
+            >
+              <!-- Decorative Quote Mark -->
+              <span class="quote-mark" aria-hidden="true">"</span>
+
+              <!-- Quote Text -->
+              <p class={`text-body-sm text-text-primary leading-relaxed mb-6 flex-grow relative z-10 ${
+                index === 0 ? 'sm:text-body' : ''
+              }`}>
+                {testimonial.quote}
+              </p>
+
+              <!-- Reviewer Info -->
+              <footer class="flex items-center gap-3 border-t border-border/60 pt-4">
+                <div class="flex h-10 w-10 items-center justify-center rounded-full bg-primary/8 font-heading text-sm font-bold text-primary">
+                  {testimonial.reviewer.charAt(0)}
+                </div>
+                <div>
+                  <cite class="text-sm font-semibold text-text-primary not-italic">
+                    {testimonial.reviewer}
+                  </cite>
+                  <p class="text-caption text-text-secondary">
+                    {testimonial.location}
+                  </p>
+                </div>
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+
+        <!-- Micro CTA -->
+        <div class="mt-8 text-center reveal">
+          <a
+            href="#contact"
+            class="link-underline text-sm font-semibold text-primary-light transition-colors duration-200 hover:text-primary"
+          >
+            Join 22+ Years of Happy Customers
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 7: SERVICE AREA                                        -->
+    <!-- Background: bg-background (warm cream)                         -->
+    <!-- Standard section padding                                       -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="service-area"
+      class="section-padding bg-background"
+      aria-label="Service area"
+    >
+      <div class="mx-auto max-w-6xl px-6 lg:px-8">
+        <div class="grid gap-10 md:grid-cols-2 md:gap-16 reveal">
+          <!-- Area List -->
+          <div>
+            <p class="mb-3 text-label font-semibold text-primary-light tracking-wide">
+              Where We Work
+            </p>
+            <h2 class="font-heading text-h2 font-bold text-text-primary mb-4">
+              Serving Jupiter, Palm Beach Gardens & All of Northern Palm Beach County
+            </h2>
+            <p class="text-body-sm text-text-secondary mb-6 leading-relaxed prose-optimal">
+              We proudly serve homeowners and businesses across Northern Palm Beach County and Martin County. From Jupiter Country Club to Admirals Cove, we're your neighborhood landscaper.
+            </p>
+
+            <!-- Counties -->
+            <div class="mb-6">
+              <h3 class="font-heading text-h3 font-semibold text-text-primary mb-3">
+                Counties Served
+              </h3>
+              <ul class="flex flex-col gap-2" role="list">
+                {serviceArea.counties.map((county) => (
+                  <li class="flex items-center gap-2 text-body-sm text-text-primary" key={county}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="text-primary-light" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                    {county}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Cities -->
+            <div class="mb-6">
+              <h3 class="font-heading text-h3 font-semibold text-text-primary mb-3">
+                Cities We Serve
+              </h3>
+              <ul class="grid grid-cols-2 gap-2" role="list">
+                {serviceArea.cities.map((city) => (
+                  <li class="flex items-center gap-2 text-body-sm text-text-primary" key={city}>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" class="shrink-0 text-accent" aria-hidden="true">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    {city}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Neighborhoods -->
+            <div>
+              <h3 class="font-heading text-h3 font-semibold text-text-primary mb-3">
+                Neighborhoods
+              </h3>
+              <ul class="grid grid-cols-2 gap-x-4 gap-y-2" role="list">
+                {serviceArea.neighborhoods.map((neighborhood) => (
+                  <li class="text-body-sm text-text-secondary" key={neighborhood}>
+                    {neighborhood}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <a
+              href="#contact"
+              class="link-underline mt-6 inline-block text-sm font-semibold text-primary-light transition-colors duration-200 hover:text-primary"
+            >
+              Check If We Serve Your Neighborhood
+            </a>
+          </div>
+
+          <!-- Map Visual Placeholder — with warm styling -->
+          <div class="flex items-center justify-center">
+            <div class="flex h-80 w-full items-center justify-center rounded-xl border-2 border-dashed border-border/60 bg-surface shadow-sm md:h-full md:min-h-[400px]">
+              <div class="text-center px-6">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" class="mx-auto mb-3 text-text-secondary/30" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                <p class="text-body-sm text-text-secondary">
+                  6650 West Indiantown Road, Suite 325<br />
+                  Jupiter, FL 33458
+                </p>
+                <a
+                  href={businessInfo.address.mapsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-underline mt-3 inline-block text-sm font-semibold text-primary-light transition-colors duration-200 hover:text-primary"
+                >
+                  Open in Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 8: FAQ                                                 -->
+    <!-- Background: bg-surface (white)                                  -->
+    <!-- Compact padding — focused, utilitarian section                -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="faq"
+      class="section-padding-compact bg-surface"
+      aria-label="Frequently asked questions"
+    >
+      <div class="container-narrow">
+        <!-- Section Header -->
+        <div class="mb-10 text-center reveal md:mb-14">
+          <p class="mb-3 text-label font-semibold text-primary-light tracking-wide">
+            FAQ
+          </p>
+          <h2 class="font-heading text-h2 font-bold text-text-primary mb-4">
+            Common Questions About Our Landscaping Services
+          </h2>
+        </div>
+
+        <!-- FAQ Accordion (React — client:visible) -->
+        <div class="reveal">
+          <FAQAccordion client:visible items={faqItems} />
+        </div>
+
+        <!-- Micro CTA -->
+        <div class="mt-8 text-center reveal">
+          <p class="text-body-sm text-text-secondary">
+            Still have questions?{' '}
+            <a
+              href={`tel:+1${businessInfo.phone.replace(/[()\- ]/g, '')}`}
+              class="link-underline font-semibold text-primary-light transition-colors duration-200 hover:text-primary"
+            >
+              Call us at {businessInfo.phone}
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SECTION 9: FINAL CTA                                           -->
+    <!-- Background: bg-primary (dark green) — bookend with hero       -->
+    <!-- Generous padding — high-impact close                          -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section
+      id="contact"
+      class="section-padding-generous bg-primary cta-texture"
+      aria-label="Get your free quote"
+    >
+      <div class="container-narrow text-center relative z-10">
+        <p class="mb-3 text-label font-semibold text-secondary tracking-wide">
+          Get Started
+        </p>
+        <h2 class="font-heading text-h2 font-bold text-text-on-primary mb-4 md:text-h2">
+          Ready to Create Your Personal Oasis?
+        </h2>
+        <p class="text-body-sm md:text-body mx-auto mb-10 max-w-xl text-text-on-primary/75 leading-relaxed">
+          Get your free quote today. No obligation, no pressure — just honest landscaping advice from a family that's been doing this for 22+ years.
+        </p>
+        <a
+          href={businessInfo.quoteUrl}
+          class="inline-block px-8 py-4 text-lg font-semibold bg-text-on-primary text-primary rounded-xl transition-all duration-200 hover:bg-background hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 focus-visible:outline-2 focus-visible:outline-text-on-primary focus-visible:outline-offset-2"
+        >
+          Get Your Free Quote
+        </a>
+        <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
+          <a
+            href={`tel:+1${businessInfo.phone.replace(/[()\- ]/g, '')}`}
+            class="flex items-center gap-2 text-base font-semibold text-text-on-primary/90 transition-colors duration-200 hover:text-secondary"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            {businessInfo.phone}
+          </a>
+          <span class="hidden sm:inline text-text-on-primary/25">|</span>
+          <a
+            href={`mailto:${businessInfo.email}`}
+            class="flex items-center gap-2 text-base font-semibold text-text-on-primary/90 transition-colors duration-200 hover:text-secondary"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+            </svg>
+            {businessInfo.email}
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <!-- FOOTER                                                          -->
+  <!-- Background: bg-surface-dark (dark green)                       -->
+  <!-- ═══════════════════════════════════════════════════════════════ -->
+  <footer class="bg-surface-dark py-12 md:py-16" role="contentinfo">
+    <div class="mx-auto max-w-6xl px-6 lg:px-8">
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <!-- Column 1: Brand -->
+        <div>
+          <p class="font-heading text-xl font-bold text-text-on-dark mb-2">
+            Tropical Landscapes
+          </p>
+          <p class="text-body-sm text-text-on-dark/55 mb-4 leading-relaxed">
+            {businessInfo.tagline}
+          </p>
+          <p class="text-body-sm text-text-on-dark/55">
+            Family owned and operated since 2003.
+          </p>
+        </div>
+
+        <!-- Column 2: Services -->
+        <div>
+          <h3 class="font-heading text-sm font-semibold text-text-on-dark mb-4 tracking-wider">
+            Services
+          </h3>
+          <ul class="flex flex-col gap-2" role="list">
+            {services.map((service) => (
+              <li key={service.id}>
+                <a
+                  href="#services"
+                  class="link-underline text-body-sm text-text-on-dark/55 transition-colors duration-200 hover:text-secondary"
+                >
+                  {service.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Column 3: Quick Links -->
+        <div>
+          <h3 class="font-heading text-sm font-semibold text-text-on-dark mb-4 tracking-wider">
+            Quick Links
+          </h3>
+          <ul class="flex flex-col gap-2" role="list">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  class="link-underline text-body-sm text-text-on-dark/55 transition-colors duration-200 hover:text-secondary"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={businessInfo.googleReviewLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="link-underline text-body-sm text-text-on-dark/55 transition-colors duration-200 hover:text-secondary"
+              >
+                Leave a Review
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div>
+          <h3 class="font-heading text-sm font-semibold text-text-on-dark mb-4 tracking-wider">
+            Contact
+          </h3>
+          <address class="flex flex-col gap-2 not-italic">
+            <p class="text-body-sm text-text-on-dark/55 leading-relaxed">
+              {businessInfo.address.full}
+            </p>
+            <a
+              href={`tel:+1${businessInfo.phone.replace(/[()\- ]/g, '')}`}
+              class="link-underline text-body-sm font-semibold text-text-on-dark transition-colors duration-200 hover:text-secondary"
+            >
+              {businessInfo.phone}
+            </a>
+            <a
+              href={`mailto:${businessInfo.email}`}
+              class="link-underline text-body-sm text-text-on-dark/55 transition-colors duration-200 hover:text-secondary"
+            >
+              {businessInfo.email}
+            </a>
+          </address>
+
+          <!-- Social Links — warm hover -->
+          <div class="mt-4 flex gap-3">
+            {businessInfo.socialLinks.facebook && (
+              <a
+                href={businessInfo.socialLinks.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-text-on-dark/12 text-text-on-dark/70 transition-all duration-200 hover:bg-secondary/20 hover:text-secondary hover:scale-105"
+                aria-label="Visit our Facebook page"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                </svg>
+              </a>
+            )}
+            {businessInfo.socialLinks.instagram && (
+              <a
+                href={businessInfo.socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-text-on-dark/12 text-text-on-dark/70 transition-all duration-200 hover:bg-secondary/20 hover:text-secondary hover:scale-105"
+                aria-label="Visit our Instagram page"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
+            )}
+            {businessInfo.socialLinks.pinterest && (
+              <a
+                href={businessInfo.socialLinks.pinterest}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex h-9 w-9 items-center justify-center rounded-full bg-text-on-dark/12 text-text-on-dark/70 transition-all duration-200 hover:bg-secondary/20 hover:text-secondary hover:scale-105"
+                aria-label="Visit our Pinterest page"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.08 3.15 9.43 7.6 11.18-.1-.94-.2-2.38.04-3.41.22-.93 1.4-5.93 1.4-5.93s-.36-.72-.36-1.78c0-1.66.97-2.91 2.17-2.91 1.02 0 1.52.77 1.52 1.69 0 1.03-.66 2.57-.99 4-.28 1.19.6 2.16 1.77 2.16 2.13 0 3.76-2.24 3.76-5.49 0-2.87-2.06-4.88-5.01-4.88-3.41 0-5.42 2.56-5.42 5.2 0 1.03.4 2.13.89 2.73.1.12.11.22.08.34-.09.37-.3 1.19-.34 1.36-.05.22-.18.27-.41.16-1.54-.72-2.5-2.97-2.5-4.78 0-3.89 2.83-7.46 8.15-7.46 4.28 0 7.6 3.05 7.6 7.12 0 4.25-2.68 7.67-6.4 7.67-1.25 0-2.43-.65-2.83-1.42l-.77 2.94c-.28 1.08-1.04 2.43-1.55 3.26C9.58 23.81 10.77 24 12 24c6.63 0 12-5.37 12-12S18.63 0 12 0z"/>
+                </svg>
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bar — with warm accent line -->
+      <div class="mt-10 border-t border-border-dark/40 pt-6 text-center">
+        <p class="text-caption text-text-on-dark/55">
+          &copy; 2026 {businessInfo.legalName}. All Rights Reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+</Layout>
